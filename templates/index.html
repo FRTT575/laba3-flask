@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <title>Yarkost kartinki</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h1>Изменение яркости картинки</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        <fieldset>
+            <legend>Ввод параметров</legend>
+            <label for="vvod_kartinka">Картинка</label>
+            <input type="file" id="vvod_kartinka" name="kartinka" accept="image/*"><br>
+            <label for="vvod_yarkost">Яркость (от -100 до 100)</label>
+            <input type="number" id="vvod_yarkost" name="yarkost" min="-100" max="100" step="any"
+                value="{{ '%g'|format(yarkost) }}"><br>
+            <button type="submit">Применить</button>
+        </fieldset>
+    </form>
+
+    {% if oshibka %}
+    <p class="oshibka">{{ oshibka }}</p>
+    {% endif %}
+
+    {% if rezultat %}
+    <fieldset>
+        <legend>Результат (применена яркость {{ '%g'|format(yarkost) }})</legend>
+        <table>
+            <tr>
+                <th></th>
+                <th>Исходная</th>
+                <th>Полученная</th>
+            </tr>
+            <tr>
+                <th>Картинка</th>
+                <td><img src="{{ rezultat.ishodnaya }}" alt="Исходная картинка"></td>
+                <td><img src="{{ rezultat.novaya }}" alt="Полученная картинка"></td>
+            </tr>
+            <tr>
+                <th>Распределение цветов</th>
+                <td><img src="{{ rezultat.gistogramma_ishodnoj }}" alt="График исходной картинки"></td>
+                <td><img src="{{ rezultat.gistogramma_novoj }}" alt="График полученной картинки"></td>
+            </tr>
+        </table>
+    </fieldset>
+    {% endif %}
+</body>
+
+</html>
